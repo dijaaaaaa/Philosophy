@@ -1,0 +1,139 @@
+--Create the Database like a PRO
+create database Philosophers 
+use Philosophers
+
+--Craete the Tables like a PRO
+create table PhilospohySchools(
+	PhilosophySchoolID int identity(1,1) primary key, 
+	SchoolName nvarchar(100),
+	Founded date,
+	LocatedIn nvarchar(50)
+);
+
+create table Philosophers(
+	PhilosopherID int identity(1,1) primary key,
+	PhilosphySchoolID int,
+	foreign key (PhilosphySchoolID) references PhilospohySchools(PhilosophySchoolID),
+	FirstName nvarchar(50),
+	LastName nvarchar(50),
+	PlaceOfBirth nvarchar(50),
+	DateOfBirth date,
+	DateOfDeath date,
+	CaouseOfDeath nvarchar(100),
+	PlaceOfDeath nvarchar(50),
+	LifeSpan int
+);
+
+create table Books(
+	BookID int identity(1,1) primary key,
+	PhilosopherID int,
+	foreign key (PhilosopherID) references Philosophers(PhilosopherID),
+	Title nvarchar(100),
+	PublicationYear int 
+);
+
+INSERT INTO PhilospohySchools VALUES
+('University of Paris', '1150-01-01', 'Paris'),
+('University of Vienna', '1365-03-12', 'Vienna'),
+('Heidelberg University', '1386-10-18', 'Heidelberg'),
+('University of Würzburg', '1402-12-10', 'Würzburg'),
+('Leipzig University', '1409-12-02', 'Leipzig'),
+('University of Poitiers', '1431-01-01', 'Poitiers'),
+('University of Glasgow', '1451-01-07', 'Glasgow'),
+('University of Freiburg', '1457-09-21', 'Freiburg'),
+('Ludwig Maximilian University of Munich', '1472-06-26', 'Munich'),
+('University of Tübingen', '1477-10-09', 'Tübingen'),
+('Philipps-University Marburg', '1527-07-01', 'Marburg'),
+('University of Königsberg', '1544-08-17', 'Kaliningrad'),
+('Christ Church, Oxford', '1546-01-01', 'Oxford'),
+('Trinity College, Cambridge', '1546-01-01', 'Cambridge'),
+('University of Jena', '1558-02-02', 'Jena'),
+('University of Edinburgh', '1583-01-01', 'Edinburgh'),
+('Harvard University', '1636-10-28', 'Cambridge'),
+('University of Göttingen', '1737-12-07', 'Göttingen'),
+('École Normale Supérieure', '1794-10-30', 'Paris'),
+('Humboldt University of Berlin', '1810-10-15', 'Berlin');
+ 
+ insert into Philosophers values 
+(1, N'Thomas', N'Aquinas', N'Roccasecca', '1225-01-28', '1274-03-07', N'Illness (head injury/fever)', N'Fossanova Abbey', 49),
+(2, N'Karl', N'Popper', N'Vienna', '1902-07-28', '1994-09-17', N'Cancer and kidney failure', N'London', 92),
+(3, N'Hannah', N'Arendt', N'Linden', '1906-10-14', '1975-12-04', N'Heart attack', N'New York City', 69),
+(4, N'Franz', N'Brentano', N'Marienberg', '1838-01-16', '1917-03-17', N'Appendicitis relapse', N'Zürich', 79),
+(5, N'Gottfried Wilhelm', N'Leibniz', N'Leipzig', '1646-07-01', '1716-11-14', N'Gout and arthritis complications', N'Hanover', 70),
+(6, N'René', N'Descartes', N'La Haye en Touraine', '1596-03-31', '1650-02-11', N'Pneumonia', N'Stockholm', 53),
+(7, N'Adam', N'Smith', N'Kirkcaldy', '1723-06-16', '1790-07-17', N'Intestinal illness', N'Edinburgh', 67),
+(8, N'Martin', N'Heidegger', N'Meßkirch', '1889-09-26', '1976-05-26', N'Natural causes', N'Freiburg', 86),
+(9, N'Max', N'Weber', N'Erfurt', '1864-04-21', '1920-06-14', N'Pneumonia (Spanish flu)', N'Munich', 56),
+(10, N'Georg Wilhelm Friedrich', N'Hegel', N'Stuttgart', '1770-08-27', '1831-11-14', N'Cholera', N'Berlin', 61),
+(11, N'Ernst', N'Cassirer', N'Breslau', '1874-07-28', '1945-04-13', N'Heart attack', N'New York City', 70),
+(12, N'Immanuel', N'Kant', N'Königsberg', '1724-04-22', '1804-02-12', N'Dementia and old age', N'Königsberg', 79),
+(13, N'John', N'Locke', N'Wrington', '1632-08-29', '1704-10-28', N'Asthma and heart failure', N'High Laver', 72),
+(14, N'Ludwig', N'Wittgenstein', N'Vienna', '1889-04-26', '1951-04-29', N'Prostate cancer', N'Cambridge', 62),
+(15, N'Gottlob', N'Frege', N'Wismar', '1848-11-08', '1925-07-26', N'Natural causes', N'Bad Kleinen', 76),
+(16, N'David', N'Hume', N'Edinburgh', '1711-05-07', '1776-08-25', N'Bowel cancer', N'Edinburgh', 65),
+(17, N'Henry David', N'Thoreau', N'Concord', '1817-07-12', '1862-05-06', N'Tuberculosis', N'Concord', 44),
+(18, N'Edmund', N'Husserl', N'Proßnitz', '1859-04-08', '1938-04-27', N'Pleurisy', N'Freiburg', 79),
+(19, N'Jean-Paul', N'Sartre', N'Paris', '1905-06-21', '1980-04-15', N'Pulmonary edema', N'Paris', 74),
+(20, N'Arthur', N'Schopenhauer', N'Danzig', '1788-02-22', '1860-09-21', N'Heart failure', N'Frankfurt', 72);
+
+insert into Books values
+(1, N'Summa Theologiae', 1485),
+(1, N'Summa contra Gentiles', 1475),
+(2, N'The Logic of Scientific Discovery', 1934),
+(2, N'The Open Society and Its Enemies', 1945),
+(2, N'Conjectures and Refutations', 1963),
+(3, N'The Origins of Totalitarianism', 1951),
+(3, N'The Human Condition', 1958),
+(3, N'Eichmann in Jerusalem', 1963),
+(4, N'Psychology from an Empirical Standpoint', 1874),
+(4, N'On the Several Senses of Being in Aristotle', 1862),
+(5, N'Monadology', 1714),
+(5, N'Theodicy', 1710),
+(5, N'New Essays on Human Understanding', 1765),
+(6, N'Discourse on the Method', 1637),
+(6, N'Meditations on First Philosophy', 1641),
+(6, N'Principles of Philosophy', 1644),
+(7, N'The Wealth of Nations', 1776),
+(7, N'The Theory of Moral Sentiments', 1759),
+(8, N'Being and Time', 1927),
+(8, N'Introduction to Metaphysics', 1953),
+(8, N'The Question Concerning Technology', 1954),
+(9, N'The Protestant Ethic and the Spirit of Capitalism', 1905),
+(9, N'Economy and Society', 1921),
+(9, N'Politics as a Vocation', 1919),
+(10, N'The Phenomenology of Spirit', 1807),
+(10, N'Science of Logic', 1812),
+(10, N'Elements of the Philosophy of Right', 1820),
+(11, N'The Philosophy of Symbolic Forms', 1923),
+(11, N'An Essay on Man', 1944),
+(11, N'The Myth of the State', 1946),
+(12, N'Critique of Pure Reason', 1781),
+(12, N'Critique of Practical Reason', 1788),
+(12, N'Groundwork of the Metaphysics of Morals', 1785),
+(13, N'An Essay Concerning Human Understanding', 1689),
+(13, N'Two Treatises of Government', 1689),
+(13, N'A Letter Concerning Toleration', 1689),
+(14, N'Tractatus Logico-Philosophicus', 1921),
+(14, N'Philosophical Investigations', 1953),
+(14, N'On Certainty', 1969),
+(15, N'Begriffsschrift', 1879),
+(15, N'The Foundations of Arithmetic', 1884),
+(15, N'Basic Laws of Arithmetic', 1893),
+(16, N'A Treatise of Human Nature', 1739),
+(16, N'An Enquiry Concerning Human Understanding', 1748),
+(16, N'Dialogues Concerning Natural Religion', 1779),
+(17, N'Walden', 1854),
+(17, N'Civil Disobedience', 1849),
+(18, N'Logical Investigations', 1900),
+(18, N'Ideas Pertaining to a Pure Phenomenology', 1913),
+(18, N'The Crisis of European Sciences', 1936),
+(19, N'Being and Nothingness', 1943),
+(19, N'Existentialism Is a Humanism', 1946),
+(19, N'Nausea', 1938),
+(20, N'The World as Will and Representation', 1818),
+(20, N'Parerga and Paralipomena', 1851),
+(20, N'On the Fourfold Root of the Principle of Sufficient Reason', 1813);
+
+select * from PhilospohySchools
+select * from Philosophers
+select * from Books
